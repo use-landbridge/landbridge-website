@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { NAV_ITEMS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -11,6 +13,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -18,24 +21,33 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-bg-primary/90 backdrop-blur-md shadow-lg"
-          : "bg-transparent"
+        scrolled || mobileOpen
+          ? "bg-bg-primary shadow-lg"
+          : "bg-transparent md:px-10 md:pt-10 lg:pt-[142px]"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-12">
-        {/* Logo */}
-        <a href="/" className="font-heading text-2xl font-bold text-white">
-          Landbridge
+      <nav
+        className={`flex items-center justify-between px-6 md:px-10 lg:px-[115px] ${
+          scrolled || mobileOpen ? "py-3" : "py-6 lg:py-0"
+        }`}
+      >
+        <a href="/" aria-label="Landbridge home">
+          <Image
+            src="/images/landbridge-logo-white.png"
+            alt="Landbridge"
+            width={283}
+            height={32}
+            priority
+            className="h-auto w-[200px] 2xl:w-[283px]"
+          />
         </a>
 
-        {/* Desktop Nav */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-7 xl:flex 2xl:gap-12 min-[2000px]:ml-[310px] min-[2000px]:mr-auto min-[2000px]:gap-20">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="text-sm font-medium text-white/80 transition-colors hover:text-white font-body"
+                className="font-body text-sm font-semibold uppercase tracking-[2px] text-white transition-colors hover:text-white/70"
               >
                 {item.label}
               </a>
@@ -43,33 +55,35 @@ export default function Header() {
           ))}
         </ul>
 
-        {/* Desktop CTA */}
-        <div className="hidden lg:block">
-          <Button href="#contact" variant="primary">
+        <div className="hidden xl:block">
+          <Button
+            href="#contact"
+            variant="outline"
+            className="!h-[60px] !px-6 !text-sm 2xl:!h-[66px]"
+          >
             Get an offer
           </Button>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-white lg:hidden"
+          className="p-2 text-white xl:hidden"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          <Icon icon={mobileOpen ? faXmark : faBars} className="h-6" />
         </button>
       </nav>
 
-      {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-bg-primary/95 backdrop-blur-md lg:hidden">
+        <div className="border-t border-white/10 xl:hidden">
           <ul className="flex flex-col gap-1 px-6 py-4">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white font-body"
+                  className="block px-2 py-3 font-body text-sm font-semibold uppercase tracking-[2px] text-white hover:text-white/70"
                 >
                   {item.label}
                 </a>
@@ -78,8 +92,7 @@ export default function Header() {
             <li className="pt-2">
               <Button
                 href="#contact"
-                variant="primary"
-                className="w-full text-center"
+                className="w-full !h-14"
               >
                 Get an offer
               </Button>

@@ -1,8 +1,6 @@
-"use client";
-
 import { type ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "outline";
+type Variant = "primary" | "light" | "outline";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -10,12 +8,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-accent-primary text-white hover:bg-[#3a42e6] shadow-lg shadow-accent-primary/25",
-  secondary:
-    "bg-accent-secondary text-white hover:bg-[#00b085]",
-  outline:
-    "border-2 border-white/30 text-white hover:bg-white/10",
+  primary: "bg-accent-primary text-white hover:bg-[#3a42e6]",
+  light: "bg-white text-accent-primary hover:bg-white/90",
+  outline: "border-[3px] border-white text-white hover:bg-white/10",
 };
 
 export default function Button({
@@ -26,7 +21,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-full px-8 py-3.5 font-body font-semibold text-sm tracking-wide transition-all duration-200 cursor-pointer";
+    "inline-flex items-center justify-center rounded-[5px] px-9 h-[74px] font-body font-semibold text-base uppercase tracking-[2px] transition-colors duration-200 cursor-pointer";
 
   if (href) {
     return (

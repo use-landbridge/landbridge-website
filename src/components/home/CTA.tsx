@@ -2,10 +2,49 @@
 
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
-import { Loader2 } from "lucide-react";
-import Container from "@/components/ui/Container";
-import SectionWrapper from "@/components/ui/SectionWrapper";
+import { faCaretDown } from "@fortawesome/free-solid-svg-icons";
+import Icon from "@/components/ui/Icon";
 import { PROPERTY_TYPES, TIMEFRAMES } from "@/lib/constants";
+
+const field =
+  "mt-2 block h-[52px] w-full rounded-[3px] bg-[#F9F9F9] px-5 font-body text-sm text-bg-primary placeholder:text-[#A3AEB9] focus:outline-2 focus:outline-accent-primary";
+
+const selectField = `${field} appearance-none pr-10 has-[option[value=""]:checked]:text-[#A3AEB9]`;
+
+function Select({
+  children,
+  ...props
+}: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <span className="relative block">
+      <select {...props} defaultValue="" className={selectField}>
+        {children}
+      </select>
+      <Icon
+        icon={faCaretDown}
+        className="pointer-events-none absolute right-4 top-1/2 h-4 -translate-y-1/2 text-[#A3AEB9]"
+      />
+    </span>
+  );
+}
+
+function Label({
+  text,
+  required,
+  children,
+}: {
+  text: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block font-body text-sm text-black">
+      {text}
+      {required && " *"}
+      {children}
+    </label>
+  );
+}
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -35,178 +74,130 @@ export default function CTA() {
   }
 
   return (
-    <SectionWrapper id="contact" bg="dark" className="!py-16 sm:!py-24">
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
-          {/* Left — CTA Text */}
-          <div className="relative isolate flex min-h-96 flex-col justify-end overflow-hidden rounded-2xl p-8 sm:p-10">
-            <Image
-              src="/images/contact-couple.jpg"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="-z-20 object-cover"
-            />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bg-primary via-bg-primary/60 to-bg-primary/10" />
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-              Ready to unlock the value of your property?
-            </h2>
-            <p className="mt-4 text-white/80 font-body leading-relaxed max-w-lg">
-              Get your personalized cash offer and take the first step on your
-              path to financial freedom.
-            </p>
-          </div>
+    <section
+      id="contact"
+      className="scroll-mt-16 bg-accent-primary lg:grid lg:min-h-[1221px] lg:grid-cols-[48fr_52fr]"
+    >
+      <div className="relative isolate min-h-80">
+        <Image
+          src="/images/contact-couple.jpg"
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-bg-primary/45" />
+      </div>
 
-          {/* Right — Form */}
-          <div className="rounded-2xl bg-white/5 border border-white/10 p-8 backdrop-blur-sm">
-            <h3 className="font-heading text-xl font-bold text-white">
-              Let&apos;s explore your options.
-            </h3>
-            <p className="mt-1 text-xs text-white/50 font-body">
-              Offers are 100% free and carry no obligation to accept.
-            </p>
-
-            {status === "success" ? (
-              <div className="mt-8 rounded-xl bg-accent-secondary/10 border border-accent-secondary/20 p-6 text-center">
-                <p className="font-heading text-lg font-bold text-accent-secondary">
-                  Thank you!
-                </p>
-                <p className="mt-1 text-sm text-white/60 font-body">
-                  We&apos;ll be in touch within 24-48 hours with your personalized offer.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
-                    name="first_name"
-                    type="text"
-                    placeholder="Ron"
-                    required
-                    className="rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/30 font-body focus:border-accent-primary focus:outline-none transition-colors"
-                  />
-                  <input
-                    name="last_name"
-                    type="text"
-                    placeholder="Swanson"
-                    required
-                    className="rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/30 font-body focus:border-accent-primary focus:outline-none transition-colors"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
-                    name="phone"
-                    type="tel"
-                    placeholder="(987) 654-3210"
-                    required
-                    className="rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/30 font-body focus:border-accent-primary focus:outline-none transition-colors"
-                  />
-                  <input
-                    name="email"
-                    type="email"
-                    placeholder="ron@parks-rec.com"
-                    required
-                    className="rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/30 font-body focus:border-accent-primary focus:outline-none transition-colors"
-                  />
-                </div>
-
-                <input
-                  name="postal_code"
-                  type="text"
-                  placeholder="98765"
-                  required
-                  className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/30 font-body focus:border-accent-primary focus:outline-none transition-colors"
-                />
-
-                <select
-                  name="property_type"
-                  required
-                  defaultValue=""
-                  className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white font-body focus:border-accent-primary focus:outline-none transition-colors appearance-none"
-                >
-                  <option value="" disabled className="text-gray-900">
-                    Select property type
-                  </option>
-                  {PROPERTY_TYPES.map((type) => (
-                    <option key={type} value={type} className="text-gray-900">
-                      {type}
+      <div className="flex flex-col items-center justify-center px-6 py-16">
+        <div className="w-full max-w-[550px] rounded-[5px] bg-white px-6 py-8 sm:px-[33px]">
+          {status === "success" ? (
+            <div className="py-16 text-center">
+              <p className="font-body text-[26px] font-medium text-[#142B2E]">
+                Thank you!
+              </p>
+              <p className="mt-2 font-body text-lg font-light text-text-muted">
+                We&apos;ll be in touch within 24-48 hours with your personalized
+                offer.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid gap-x-[26px] gap-y-6 sm:grid-cols-2">
+                <Label text="First Name" required>
+                  <input name="first_name" type="text" placeholder="Ron" required className={field} />
+                </Label>
+                <Label text="Last Name" required>
+                  <input name="last_name" type="text" placeholder="Swanson" required className={field} />
+                </Label>
+                <Label text="Phone" required>
+                  <input name="phone" type="tel" placeholder="(987) 654-3210" required className={field} />
+                </Label>
+                <Label text="Email" required>
+                  <input name="email" type="email" placeholder="ron@parks-rec.com" required className={field} />
+                </Label>
+                <Label text="Postal code" required>
+                  <input name="postal_code" type="text" placeholder="98765" required className={field} />
+                </Label>
+                <Label text="Type of property" required>
+                  <Select name="property_type" required>
+                    <option value="" disabled>
+                      Select one
                     </option>
-                  ))}
-                </select>
-
-                <select
-                  name="timeframe"
-                  defaultValue=""
-                  className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white font-body focus:border-accent-primary focus:outline-none transition-colors appearance-none"
-                >
-                  <option value="" disabled className="text-gray-900">
+                    {PROPERTY_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </Select>
+                </Label>
+              </div>
+              <Label text="Timeframe">
+                <Select name="timeframe">
+                  <option value="" disabled>
                     How quickly do you need cash?
                   </option>
                   {TIMEFRAMES.map((t) => (
-                    <option key={t} value={t} className="text-gray-900">
+                    <option key={t} value={t}>
                       {t}
                     </option>
                   ))}
-                </select>
+                </Select>
+              </Label>
 
-                <div className="space-y-3 pt-2">
-                  <label className="flex items-start gap-3 text-xs text-white/50 font-body cursor-pointer">
-                    <input
-                      name="consent_transactional"
-                      type="checkbox"
-                      className="mt-0.5 accent-accent-primary"
-                    />
+              <div className="space-y-4 font-body text-sm text-black">
+                <label className="flex cursor-pointer items-start gap-5">
+                  <input name="consent_transactional" type="checkbox" className="mt-0.5 size-4 shrink-0" />
+                  <span>
                     I consent to receive transactional messages related to my
-                    property submission
-                  </label>
-                  <label className="flex items-start gap-3 text-xs text-white/50 font-body cursor-pointer">
-                    <input
-                      name="consent_terms"
-                      type="checkbox"
-                      className="mt-0.5 accent-accent-primary"
-                    />
+                    account, orders, or services I have requested
+                  </span>
+                </label>
+                <label className="flex cursor-pointer items-start gap-5">
+                  <input name="consent_terms" type="checkbox" className="mt-0.5 size-4 shrink-0" />
+                  <span>
                     I agree to the{" "}
-                    <a href="/terms" className="underline hover:text-white/70">
+                    <a href="/terms" className="text-accent-primary underline">
                       Terms &amp; Conditions
                     </a>{" "}
                     and{" "}
-                    <a href="/privacy" className="underline hover:text-white/70">
+                    <a href="/privacy" className="text-accent-primary underline">
                       Privacy Policy
-                    </a>
-                  </label>
-                </div>
+                    </a>{" "}
+                    of Landbridge
+                  </span>
+                </label>
+              </div>
 
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-accent-primary px-8 py-3.5 font-body font-semibold text-sm text-white transition-all hover:bg-[#3a42e6] disabled:opacity-60 cursor-pointer"
-                >
-                  {status === "submitting" ? (
-                    <>
-                      <Loader2 size={16} className="animate-spin" />
-                      Submitting...
-                    </>
-                  ) : (
-                    "Submit your property"
-                  )}
-                </button>
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="h-[74px] w-full cursor-pointer rounded-[5px] bg-bg-primary font-body text-lg font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              >
+                {status === "submitting" ? "Submitting..." : "Submit your property"}
+              </button>
 
-                {status === "error" && (
-                  <p className="text-xs text-red-400 font-body text-center">
-                    Something went wrong. Please try again.
-                  </p>
-                )}
+              <p className="pb-6 text-center font-body text-[10px] leading-[15px] text-[#757575]">
+                Messages may include appointment reminders, order confirmations,
+                and account notifications
+                <br />
+                Message and data rates may apply to SMS messages. You may opt out
+                at any time by replying STOP
+              </p>
 
-                <p className="text-center text-xs text-white/40 font-body pt-1">
-                  Your personal information is safe with us — we never spam, sell
-                  or solicit.
+              {status === "error" && (
+                <p role="alert" className="text-center font-body text-sm text-red-600">
+                  Something went wrong. Please try again.
                 </p>
-              </form>
-            )}
-          </div>
+              )}
+            </form>
+          )}
         </div>
-      </Container>
-    </SectionWrapper>
+        <p className="mt-5 text-center font-body text-base font-light text-white/70">
+          Your personal information is safe with us — we never spam, sell or
+          solicit.
+        </p>
+      </div>
+    </section>
   );
 }

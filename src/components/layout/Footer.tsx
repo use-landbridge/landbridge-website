@@ -1,51 +1,30 @@
-import { Facebook, Instagram } from "lucide-react";
+import Image from "next/image";
 import Container from "@/components/ui/Container";
 
 export default function Footer() {
   return (
-    <footer className="bg-bg-primary border-t border-white/10 py-10">
+    <footer className="-mt-px bg-bg-primary pb-16 pt-20">
       <Container>
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-          {/* Logo */}
-          <a href="/" className="font-heading text-xl font-bold text-white">
-            Landbridge
+        <a href="/" aria-label="Landbridge home" className="inline-block">
+          <Image
+            src="/images/landbridge-logo-white.png"
+            alt="Landbridge"
+            width={204}
+            height={23}
+            loading="eager"
+          />
+        </a>
+        <p className="mt-14 text-center font-body text-base font-light text-white/70">
+          &copy; {new Date().getFullYear()} Landbridge - All Rights Reserved
+        </p>
+        <p className="mt-4 text-center font-body text-sm font-light text-white/60">
+          <a href="/privacy" className="hover:text-white">
+            Privacy Policy
+          </a>{" "}
+          &bull;{" "}
+          <a href="/terms" className="hover:text-white">
+            Terms and Conditions
           </a>
-
-          {/* Social */}
-          <div className="flex items-center gap-4">
-            <a
-              href="https://facebook.com/uselandbridge"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/60 transition-colors hover:text-white"
-              aria-label="Facebook"
-            >
-              <Facebook size={20} />
-            </a>
-            <a
-              href="https://instagram.com/uselandbridge"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/60 transition-colors hover:text-white"
-              aria-label="Instagram"
-            >
-              <Instagram size={20} />
-            </a>
-          </div>
-
-          {/* Legal */}
-          <div className="flex items-center gap-6 text-xs text-white/50 font-body">
-            <a href="/privacy" className="hover:text-white/80 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="/terms" className="hover:text-white/80 transition-colors">
-              Terms &amp; Conditions
-            </a>
-          </div>
-        </div>
-
-        <p className="mt-8 text-center text-xs text-white/40 font-body">
-          &copy; {new Date().getFullYear()} Landbridge &mdash; All Rights Reserved
         </p>
       </Container>
     </footer>

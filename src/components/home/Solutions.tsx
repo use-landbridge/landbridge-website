@@ -1,87 +1,117 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
-  AlertCircle,
-  Wrench,
-  Gift,
-  Link,
-  ShieldAlert,
-  Receipt,
-  Users,
-  Heart,
-  MapPin,
-  Home,
-  Globe,
-} from "lucide-react";
+  faArrowsRotate,
+  faFileInvoiceDollar,
+  faFileWaveform,
+  faHouseChimneyCrack,
+  faKey,
+  faLifeRing,
+  faMinimize,
+  faScaleBalanced,
+  faSignHanging,
+  faSignsPost,
+  faTriangleExclamation,
+  faUserSlash,
+} from "@fortawesome/free-solid-svg-icons";
 import Container from "@/components/ui/Container";
+import Icon from "@/components/ui/Icon";
+import SectionHeading from "@/components/ui/SectionHeading";
 import SectionWrapper from "@/components/ui/SectionWrapper";
-import SectionLabel from "@/components/ui/SectionLabel";
 
-const solutions = [
-  { icon: AlertCircle, title: "Foreclosure", description: "We can work within tight timeframes to help you sell fast and avoid a potential foreclosure" },
-  { icon: Wrench, title: "Distressed properties", description: "No repairs, improvements or clean-up needed — we'll take the property as-is" },
-  { icon: Gift, title: "Inheritance", description: "Turn an inherited family property into someone's dream home" },
-  { icon: Link, title: "Property liens", description: "We collaborate with investors to help resolve liens pre-sale" },
-  { icon: ShieldAlert, title: "Code violations", description: "Let us take the burden of upkeep off your hands and clear your fines" },
-  { icon: Receipt, title: "Delinquent taxes", description: "Avoid liens or auctions by accepting a quick cash offer, and let our buyers settle your debt" },
-  { icon: Users, title: "Tenant turnover", description: "Let us take your underperforming property off your hands so you can stop worrying about renters" },
-  { icon: Heart, title: "Divorce", description: "A simple, amicable solution to liquidate shared assets" },
-  { icon: MapPin, title: "Relocation", description: "Cash out your equity before starting your next chapter" },
-  { icon: Home, title: "Downsizing", description: "Free up equity in a property you no longer need" },
-  { icon: Globe, title: "Out of state", description: "We handle everything locally so there's no need to be onsite" },
+type Tone = "dark" | "green" | "blue";
+
+const tones: Record<Tone, { card: string; icon: string; title: string; body: string }> = {
+  dark: { card: "bg-bg-primary", icon: "text-accent-primary", title: "text-white", body: "text-white/60" },
+  green: { card: "bg-accent-secondary", icon: "text-bg-primary", title: "text-white", body: "text-bg-primary" },
+  blue: { card: "bg-accent-primary", icon: "text-white", title: "text-bg-primary", body: "text-white/60" },
+};
+
+interface Solution {
+  icon: IconDefinition;
+  title: string;
+  description: string;
+  tone: Tone;
+}
+
+const rows: { columns: string; cards: Solution[] }[] = [
+  {
+    columns: "lg:grid-cols-[625fr_485fr]",
+    cards: [
+      { icon: faSignHanging, tone: "dark", title: "Foreclosure", description: "We can work within tight timeframes to help you sell fast and avoid a potential foreclosure" },
+      { icon: faHouseChimneyCrack, tone: "green", title: "Distressed properties", description: "No repairs, improvements or clean-up needed — we'll take the property as-is" },
+    ],
+  },
+  {
+    columns: "lg:grid-cols-3",
+    cards: [
+      { icon: faKey, tone: "green", title: "Inheritance", description: "Turn an inherited family property into someone's dream home" },
+      { icon: faFileWaveform, tone: "dark", title: "Property liens", description: "We collaborate with investors to help resolve liens pre-sale" },
+      { icon: faTriangleExclamation, tone: "blue", title: "Code violations", description: "Let us take the burden of upkeep off your hands and clear your fines" },
+    ],
+  },
+  {
+    columns: "lg:grid-cols-[480fr_630fr]",
+    cards: [
+      { icon: faFileInvoiceDollar, tone: "blue", title: "Delinquent taxes", description: "Avoid liens or auctions by accepting a quick cash offer, and let our buyers settle your debt" },
+      { icon: faArrowsRotate, tone: "green", title: "Tenant turnover", description: "Let us take your underperforming property off your hands so you can stop worrying about renters" },
+    ],
+  },
+  {
+    columns: "sm:grid-cols-2 lg:grid-cols-4",
+    cards: [
+      { icon: faScaleBalanced, tone: "green", title: "Divorce", description: "A simple, amicable solution to liquidate shared assets" },
+      { icon: faSignsPost, tone: "dark", title: "Relocation", description: "Cash out your equity before starting your next chapter" },
+      { icon: faMinimize, tone: "blue", title: "Downsizing", description: "Free up equity in a property you no longer need" },
+      { icon: faUserSlash, tone: "dark", title: "Out of state", description: "We handle everything locally so there's no need to be onsite" },
+    ],
+  },
 ];
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.05 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 15 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-};
 
 export default function Solutions() {
   return (
-    <SectionWrapper id="solutions" bg="light">
+    <SectionWrapper id="solutions" bg="light" className="lg:!pt-[140px]">
       <Container>
-        <div className="text-center max-w-2xl mx-auto">
-          <SectionLabel>How we help</SectionLabel>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-text-heading">
-            Solutions for <em className="italic">every</em> situation.
-          </h2>
-          <p className="mt-4 text-text-body font-body leading-relaxed">
-            From back taxes to bad tenants, we have solutions for every scenario
-            you might be facing.
-          </p>
-        </div>
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
-          className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+        <SectionHeading
+          icon={faLifeRing}
+          label="How we help"
+          bodyClass="text-text-body"
+          title={
+            <>
+              Solutions for <em>every</em> situation.
+            </>
+          }
         >
-          {solutions.map((card) => (
-            <motion.div
-              key={card.title}
-              variants={item}
-              className="group rounded-xl border border-border-subtle p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-            >
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-accent-secondary/10">
-                <card.icon size={18} className="text-accent-secondary" />
-              </div>
-              <h3 className="font-heading text-base font-bold text-text-heading">
-                {card.title}
-              </h3>
-              <p className="mt-1 text-xs text-text-body font-body leading-relaxed">
-                {card.description}
-              </p>
-            </motion.div>
+          From back taxes to bad tenants, we have solutions for every scenario
+          you might be facing.
+        </SectionHeading>
+
+        <div className="mt-16 space-y-[30px]">
+          {rows.map((row) => (
+            <div key={row.columns} className={`grid gap-[30px] ${row.columns}`}>
+              {row.cards.map((card) => {
+                const t = tones[card.tone];
+                return (
+                  <div
+                    key={card.title}
+                    className={`rounded-[5px] px-[41px] pb-10 pt-[44px] ${t.card}`}
+                  >
+                    <Icon icon={card.icon} className={`h-8 ${t.icon}`} />
+                    <h3
+                      className={`mt-2 font-body text-[32px] font-medium leading-10 tracking-[-1px] ${t.title}`}
+                    >
+                      {card.title}
+                    </h3>
+                    <p
+                      className={`mt-2.5 font-body text-lg font-light leading-[27px] ${t.body}`}
+                    >
+                      {card.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           ))}
-        </motion.div>
+        </div>
       </Container>
     </SectionWrapper>
   );

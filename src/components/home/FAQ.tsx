@@ -1,9 +1,8 @@
-"use client";
-
-import Container from "@/components/ui/Container";
-import SectionWrapper from "@/components/ui/SectionWrapper";
-import SectionLabel from "@/components/ui/SectionLabel";
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 import AccordionItem from "@/components/ui/AccordionItem";
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import SectionWrapper from "@/components/ui/SectionWrapper";
 
 const faqs = [
   {
@@ -50,25 +49,27 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <SectionWrapper id="faq" bg="navy">
-      <Container className="max-w-3xl">
-        <div className="text-center">
-          <SectionLabel dark>Common questions</SectionLabel>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-            Questions? We&apos;re here to help.
-          </h2>
-          <p className="mt-4 text-white/60 font-body leading-relaxed">
-            Straightforward answers, without the fine print — no magnifying glass
-            required.
-          </p>
-        </div>
+    <SectionWrapper id="faq" bg="dark" className="lg:!pt-[153px]">
+      <Container className="!max-w-[1000px]">
+        <SectionHeading
+          icon={faCircleInfo}
+          label="Common questions"
+          tone="dark"
+          labelClass="text-white"
+          bodyClass="text-text-muted"
+          title="Questions? We're here to help."
+        >
+          Straightforward answers, without the fine print — no magnifying glass
+          required.
+        </SectionHeading>
 
-        <div className="mt-12">
-          {faqs.map((faq) => (
+        <div className="mt-9 space-y-[13px]">
+          {faqs.map((faq, i) => (
             <AccordionItem
               key={faq.question}
               question={faq.question}
               answer={faq.answer}
+              defaultOpen={i === 0}
             />
           ))}
         </div>

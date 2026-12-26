@@ -1,10 +1,8 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { faBellConcierge } from "@fortawesome/free-solid-svg-icons";
 import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
 import SectionWrapper from "@/components/ui/SectionWrapper";
-import SectionLabel from "@/components/ui/SectionLabel";
 
 const services = [
   {
@@ -45,63 +43,48 @@ const services = [
   },
 ];
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
 export default function Services() {
   return (
-    <SectionWrapper id="services" bg="light">
+    <SectionWrapper id="services" bg="light" className="lg:!pt-[74px]">
       <Container>
-        <div className="text-center max-w-2xl mx-auto">
-          <SectionLabel>Concierge Services</SectionLabel>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-text-heading">
-            Our support, <em className="italic">your</em> terms.
-          </h2>
-          <p className="mt-4 text-text-body font-body leading-relaxed">
-            Whether you&apos;re overwhelmed by upkeep, burdened by back taxes, or
-            just ready to move on — we&apos;re here to help you understand your
-            options so you can sell on your terms.
-          </p>
-        </div>
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
-          className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+        <SectionHeading
+          icon={faBellConcierge}
+          label="Concierge services"
+          title={
+            <>
+              Our support, <em>your</em> terms.
+            </>
+          }
         >
+          Whether you&apos;re overwhelmed by upkeep, burdened by back taxes, or
+          just ready to move on — we&apos;re here to help you understand your
+          options so you can sell on your terms.
+        </SectionHeading>
+
+        <div className="mt-14 grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <motion.div
+            <div
               key={service.title}
-              variants={item}
-              className="group rounded-2xl border border-border-subtle p-4 pb-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="rounded-[10px] bg-white p-[21px] pb-10 text-center shadow-[0_0_20px_rgba(0,3,33,0.09)]"
             >
-              <div className="relative mb-6 aspect-[3/2] overflow-hidden rounded-xl">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[5px]">
                 <Image
                   src={service.image}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
-              <h3 className="px-4 font-heading text-xl font-bold text-text-heading">
+              <h3 className="mt-9 font-body text-[26px] font-medium leading-7 tracking-[-1px] text-[#142B2E]">
                 {service.title}
               </h3>
-              <p className="mt-2 px-4 text-sm text-text-body font-body leading-relaxed">
+              <p className="mt-3 font-body text-lg font-light leading-[23px] text-text-muted">
                 {service.description}
               </p>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </Container>
     </SectionWrapper>
   );

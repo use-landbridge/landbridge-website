@@ -1,10 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Check } from "lucide-react";
-import Container from "@/components/ui/Container";
+import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 
 const benefits = [
   ["Free property estimate", "No obligation offer", "Quick cash closing"],
@@ -14,75 +11,58 @@ const benefits = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen bg-bg-primary overflow-hidden flex items-center">
-      <Image
-        src="/images/hero-moving-day.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[70%_center]"
-      />
-      {/* Overlay keeps the text readable over the photo */}
-      <div className="absolute inset-0 bg-bg-primary/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-bg-primary/95 lg:via-bg-primary/80 lg:to-bg-primary/10" />
+    <section className="bg-white md:p-10">
+      <div className="relative isolate overflow-hidden px-6 pb-16 pt-32 md:rounded-3xl md:px-10 lg:min-h-[996px] lg:px-[100px] lg:pb-[140px] lg:pt-[255px]">
+        <Image
+          src="/images/hero-moving-day.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover object-[70%_center] lg:object-center"
+        />
+        <div className="absolute inset-0 -z-10 bg-[#0E182C]/70 lg:bg-[#0E182C]/50" />
 
-      <Container className="relative z-10 pt-32 pb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-3xl"
-        >
-          <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight">
-            Turn your property into{" "}
-            <em className="italic text-accent-primary">possibility.</em>
-          </h1>
+        <h1 className="font-heading text-[48px] font-bold leading-[1.1] tracking-[-1.3px] text-white md:text-[72px] lg:text-[100px]">
+          Turn your property into{" "}
+          <em className="font-black italic lg:block">possibility.</em>
+        </h1>
 
-          <p className="mt-6 max-w-2xl text-lg text-white/70 font-body leading-relaxed">
-            Landbridge unlocks the value of your property by matching you with
-            qualified buyers and managing the process every step of the way —
-            giving you the freedom to move on without the hassle, stress or cost
-            you might expect.
-          </p>
-        </motion.div>
+        <p className="mt-5 max-w-[1440px] font-body text-lg font-light leading-snug text-white lg:text-[26px] lg:leading-[39px]">
+          Landbridge unlocks the value of your property by matching you with
+          qualified buyers and managing the process every step of the way —
+          giving you the freedom to move on without the hassle, stress or cost
+          you might expect.
+        </p>
 
-        {/* Benefits Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-12 grid max-w-2xl grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4"
-        >
-          {benefits.map((col, i) => (
-            <ul key={i} className="space-y-3">
+        <div className="mt-8 grid max-w-[1460px] gap-x-6 sm:grid-cols-3 lg:mt-7 lg:pl-2.5">
+          {benefits.map((col) => (
+            <ul key={col[0]}>
               {col.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 text-sm text-white/80 font-body"
+                  className="flex items-center gap-2.5 font-body text-base leading-9 text-white lg:text-xl lg:leading-9"
                 >
-                  <Check size={16} className="text-accent-secondary shrink-0" />
+                  <Icon
+                    icon={faCheck}
+                    className="h-5 shrink-0 text-[#6EF0C3]"
+                  />
                   {item}
                 </li>
               ))}
             </ul>
           ))}
-        </motion.div>
+        </div>
 
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-12 flex flex-col sm:flex-row gap-4"
-        >
-          <Button href="#contact" variant="primary">
+        <div className="mt-12 flex flex-col gap-5 sm:flex-row lg:mt-[70px]">
+          <Button href="#contact" className="sm:w-[357px]">
             Get an offer
           </Button>
           <Button href="#process" variant="outline">
             How we work
           </Button>
-        </motion.div>
-      </Container>
+        </div>
+      </div>
     </section>
   );
 }

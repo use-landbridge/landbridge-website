@@ -1,27 +1,27 @@
-import Container from "@/components/ui/Container";
-import SectionWrapper from "@/components/ui/SectionWrapper";
-import SectionLabel from "@/components/ui/SectionLabel";
+import { faHandshake } from "@fortawesome/free-solid-svg-icons";
 import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import SectionWrapper from "@/components/ui/SectionWrapper";
 
 export default function Wholesalers() {
   return (
-    <SectionWrapper id="wholesalers" bg="accent" className="!py-16 sm:!py-24">
+    <SectionWrapper id="wholesalers" bg="dark">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <SectionLabel dark>For wholesalers</SectionLabel>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-            Have a property under contract?
-          </h2>
-          <p className="mt-4 text-white/80 font-body leading-relaxed">
-            Landbridge is a deal-sourcing firm. We put wholesalers&apos; contracts
-            in front of qualified, active buyers. We are paid by the wholesaler;
-            buyers pay Landbridge no fee.
-          </p>
-          <div className="mt-8">
-            <Button href="#contact" variant="secondary">
-              Talk to us
-            </Button>
-          </div>
+        <SectionHeading
+          icon={faHandshake}
+          label="For wholesalers"
+          tone="dark"
+          title="Have a property under contract?"
+        >
+          Landbridge is a deal-sourcing firm. We put wholesalers&apos; contracts
+          in front of qualified, active buyers. We are paid by the wholesaler;
+          buyers pay Landbridge no fee.
+        </SectionHeading>
+        <div className="mt-12 text-center lg:mt-[68px]">
+          <Button href="#contact" variant="light" className="!h-20">
+            Talk to us
+          </Button>
         </div>
       </Container>
     </SectionWrapper>

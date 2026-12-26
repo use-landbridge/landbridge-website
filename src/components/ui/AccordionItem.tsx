@@ -1,48 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { faCaretDown, faCaretUp } from "@fortawesome/free-solid-svg-icons";
+import Icon from "@/components/ui/Icon";
 
 interface AccordionItemProps {
   question: string;
   answer: string;
+  defaultOpen?: boolean;
 }
 
-export default function AccordionItem({ question, answer }: AccordionItemProps) {
-  const [open, setOpen] = useState(false);
+export default function AccordionItem({
+  question,
+  answer,
+  defaultOpen = false,
+}: AccordionItemProps) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="border-b border-white/10">
+    <div className="overflow-hidden rounded-[10px]">
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between py-5 text-left cursor-pointer"
+        aria-expanded={open}
+        className={`flex min-h-[59px] w-full cursor-pointer items-center justify-between gap-4 px-[15px] py-3 text-left font-body text-lg font-medium text-white transition-colors lg:text-xl ${
+          open ? "bg-row-open" : "bg-row"
+        }`}
       >
-        <span className="font-heading text-base sm:text-lg font-semibold text-white pr-4">
-          {question}
-        </span>
-        <ChevronDown
-          size={20}
-          className={`shrink-0 text-white/50 transition-transform duration-300 ${
-            open ? "rotate-180" : ""
-          }`}
+        {question}
+        <Icon
+          icon={open ? faCaretUp : faCaretDown}
+          className="h-4 shrink-0"
         />
       </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <p className="pb-5 text-sm text-white/60 font-body leading-relaxed">
-              {answer}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <p className="bg-white px-[15px] py-4 font-body text-lg font-light leading-[27px] text-bg-primary">
+          {answer}
+        </p>
+      )}
     </div>
   );
 }

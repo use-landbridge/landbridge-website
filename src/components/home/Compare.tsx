@@ -1,137 +1,171 @@
-"use client";
-
-import { Check, X } from "lucide-react";
+import {
+  faCheck,
+  faPeopleArrows,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
 import Container from "@/components/ui/Container";
+import Icon from "@/components/ui/Icon";
+import SectionHeading from "@/components/ui/SectionHeading";
 import SectionWrapper from "@/components/ui/SectionWrapper";
-import SectionLabel from "@/components/ui/SectionLabel";
 
-type CellType = "green" | "red" | "neutral";
-
-interface Row {
-  category: string;
-  landbridge: string;
-  agency: string;
-  fsbo: string;
-  lbType: CellType;
-  agType: CellType;
-  fsType: CellType;
+interface Cell {
+  text: string;
+  good: boolean;
 }
 
-const rows: Row[] = [
-  { category: "Agent fees", landbridge: "No fees", agency: "5-6%", fsbo: "2-3%*", lbType: "green", agType: "red", fsType: "red" },
-  { category: "Closing costs", landbridge: "No costs", agency: "2-4%", fsbo: "2-4%*", lbType: "green", agType: "red", fsType: "red" },
-  { category: "Repairs", landbridge: "Sell as-is", agency: "Often required", fsbo: "Often required", lbType: "green", agType: "red", fsType: "red" },
-  { category: "Negotiations", landbridge: "You and the buyer agree terms", agency: "Agent mediates", fsbo: "Seller negotiates", lbType: "green", agType: "neutral", fsType: "red" },
-  { category: "Open houses", landbridge: "Not required", agency: "Often required", fsbo: "Often required", lbType: "green", agType: "red", fsType: "red" },
-  { category: "Paperwork", landbridge: "Landbridge manages", agency: "Agent and seller manage", fsbo: "Seller manages", lbType: "green", agType: "neutral", fsType: "red" },
-  { category: "Marketing", landbridge: "Off-market", agency: "Agent manages", fsbo: "Seller manages", lbType: "green", agType: "neutral", fsType: "red" },
-  { category: "Signage", landbridge: "Private sale", agency: "Yard signs and listings", fsbo: "Yard signs and listings", lbType: "green", agType: "neutral", fsType: "neutral" },
-  { category: "Hassle", landbridge: "Hands-off", agency: "Agent and seller manage", fsbo: "Seller manages", lbType: "green", agType: "neutral", fsType: "red" },
-  { category: "Delays", landbridge: "Typically 30-45 days", agency: "Typically 60-90 days", fsbo: "Often 90+ days", lbType: "green", agType: "red", fsType: "red" },
-  { category: "Banks", landbridge: "Direct wire transfer", agency: "Contingencies & appraisals", fsbo: "Contingencies & appraisals", lbType: "green", agType: "red", fsType: "red" },
+const yes = (text: string): Cell => ({ text, good: true });
+const no = (text: string): Cell => ({ text, good: false });
+
+const columns = ["Landbridge", "Agency", "FSBO"];
+
+// "No" is left off Negotiations: the seller and buyer agree terms themselves.
+const rows: { no: boolean; label: string; cells: Cell[] }[] = [
+  { no: true, label: "agent fees", cells: [yes("No fees"), no("5-6%"), no("2-3%*")] },
+  { no: true, label: "closing costs", cells: [yes("No costs"), no("2-4%"), no("2-4%*")] },
+  { no: true, label: "repairs", cells: [yes("Sell as-is"), no("Often required"), no("Often required")] },
+  { no: false, label: "Negotiations", cells: [yes("You and the buyer agree terms"), yes("Agent mediates"), no("Seller negotiates")] },
+  { no: true, label: "open houses", cells: [yes("Not required"), no("Often required"), no("Often required")] },
+  { no: true, label: "paperwork", cells: [yes("Landbridge manages"), no("Agent and seller manage"), no("Seller manages")] },
+  { no: true, label: "marketing", cells: [yes("Off-market"), yes("Agent manages"), no("Seller manages")] },
+  { no: true, label: "signage", cells: [yes("Private sale"), no("Yard signs and listings"), no("Yard signs and listings")] },
+  { no: true, label: "hassle", cells: [yes("Hands-off"), no("Agent and seller manage"), no("Seller manages")] },
+  { no: true, label: "delays", cells: [yes("Typically 30-45 days"), no("Typically 60-90 days"), no("Often 90+ days")] },
+  { no: true, label: "banks", cells: [yes("Direct wire transfer"), no("Contingencies & appraisals"), no("Contingencies & appraisals")] },
 ];
 
-function CellIcon({ type }: { type: CellType }) {
-  if (type === "green") return <Check size={16} className="text-accent-secondary" />;
-  if (type === "red") return <X size={16} className="text-red-400" />;
-  return <span className="w-4" />;
+const summary = [
+  "No cost, hands-off, quick and private cash closing",
+  "Higher cost (7-10%) and contingencies",
+  "Lower cost (4-7%), hands-on, hidden fees*",
+];
+
+const head = (i: number) =>
+  i === 0 ? "bg-accent-secondary" : "bg-white";
+
+function RowLabel({ row }: { row: (typeof rows)[number] }) {
+  return (
+    <>
+      {row.no && <strong className="font-bold">No </strong>}
+      {row.label}
+    </>
+  );
+}
+
+function CellMark({ cell }: { cell: Cell }) {
+  return (
+    <>
+      <Icon
+        icon={cell.good ? faCheck : faXmark}
+        className={`mx-auto h-5 ${cell.good ? "text-accent-secondary" : "text-accent-red"}`}
+      />
+      <span className="sr-only">{cell.good ? "Good: " : "Drawback: "}</span>
+      <span className="mt-0.5 block">{cell.text}</span>
+    </>
+  );
 }
 
 export default function Compare() {
   return (
     <SectionWrapper id="compare" bg="dark">
       <Container>
-        <div className="text-center max-w-2xl mx-auto">
-          <SectionLabel dark>How we compare</SectionLabel>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-            Sometimes <em className="italic">&quot;no&quot;</em> actually means{" "}
-            <em className="italic">&quot;yes&quot;.</em>
-          </h2>
-          <p className="mt-4 text-white/60 font-body leading-relaxed">
-            Say goodbye to the hassles, headaches and hidden costs of selling the
-            traditional way — let us handle it for you, on your terms.
-          </p>
-        </div>
+        <SectionHeading
+          icon={faPeopleArrows}
+          label="How we compare"
+          tone="dark"
+          bodyClass="max-w-[880px] text-white"
+          title={
+            <>
+              Sometimes <em>no</em> actually means <em>yes</em>.
+            </>
+          }
+        >
+          Say goodbye to the hassles, headaches and hidden costs of selling the
+          traditional way — let us handle it for you, on your terms.
+        </SectionHeading>
 
-        {/* Desktop Table */}
-        <div className="mt-16 hidden md:block overflow-x-auto">
-          <table className="w-full text-left text-sm font-body">
-            <thead>
-              <tr className="border-b border-white/10">
-                <th className="py-4 pr-6 text-white/50 font-medium w-48" />
-                <th className="py-4 px-6 text-accent-secondary font-semibold">Landbridge</th>
-                <th className="py-4 px-6 text-white/50 font-medium">Agency</th>
-                <th className="py-4 px-6 text-white/50 font-medium">FSBO</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.category} className="border-b border-white/5">
-                  <td className="py-3.5 pr-6 text-white/70 font-medium">{row.category}</td>
-                  <td className="py-3.5 px-6 text-white/90">
-                    <span className="flex items-center gap-2">
-                      <CellIcon type={row.lbType} /> {row.landbridge}
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-6 text-white/60">
-                    <span className="flex items-center gap-2">
-                      <CellIcon type={row.agType} /> {row.agency}
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-6 text-white/60">
-                    <span className="flex items-center gap-2">
-                      <CellIcon type={row.fsType} /> {row.fsbo}
-                    </span>
-                  </td>
-                </tr>
+        <table className="-mx-[30px] mt-9 hidden w-[calc(100%+60px)] table-fixed border-separate border-spacing-x-[30px] border-spacing-y-5 text-center font-body text-lg text-white lg:table">
+          <thead>
+            <tr>
+              <td />
+              {columns.map((name, i) => (
+                <th
+                  key={name}
+                  scope="col"
+                  className={`h-[65px] rounded-[3px] font-semibold text-bg-primary ${head(i)}`}
+                >
+                  {name}
+                </th>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label}>
+                <th
+                  scope="row"
+                  className="h-[88px] rounded-[5px] bg-row font-normal"
+                >
+                  <RowLabel row={row} />
+                </th>
+                {row.cells.map((cell, i) => (
+                  <td key={i} className="whitespace-nowrap">
+                    <CellMark cell={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+            <tr>
+              <td />
+              {summary.map((text) => (
+                <td key={text} className="px-5 pt-6 align-top">
+                  <span className="block border-t-2 border-white pt-5 font-semibold leading-[27px]">
+                    {text}
+                  </span>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
 
-        {/* Mobile Cards */}
-        <div className="mt-12 space-y-4 md:hidden">
+        {/* Phones and tablets: one card per row, same three columns */}
+        <div className="mt-10 space-y-4 text-center font-body text-sm lg:hidden">
+          <div className="grid grid-cols-3 gap-2">
+            {columns.map((name, i) => (
+              <span
+                key={name}
+                className={`rounded-[3px] py-3 font-semibold text-bg-primary ${head(i)}`}
+              >
+                {name}
+              </span>
+            ))}
+          </div>
           {rows.map((row) => (
-            <div key={row.category} className="rounded-xl border border-white/10 p-4">
-              <p className="text-xs text-white/50 font-body mb-2">{row.category}</p>
-              <div className="space-y-1.5 text-sm font-body">
-                <p className="text-white/90 flex items-center gap-2">
-                  <CellIcon type={row.lbType} />
-                  <span className="text-accent-secondary font-medium">LB:</span> {row.landbridge}
-                </p>
-                <p className="text-white/60 flex items-center gap-2">
-                  <CellIcon type={row.agType} />
-                  <span className="font-medium">AG:</span> {row.agency}
-                </p>
-                <p className="text-white/60 flex items-center gap-2">
-                  <CellIcon type={row.fsType} />
-                  <span className="font-medium">FSBO:</span> {row.fsbo}
-                </p>
+            <div key={row.label}>
+              <p className="rounded-[5px] bg-row py-2.5 text-base">
+                <RowLabel row={row} />
+              </p>
+              <div className="grid grid-cols-3 gap-2 px-1 py-4">
+                {row.cells.map((cell, i) => (
+                  <div key={i}>
+                    <CellMark cell={cell} />
+                  </div>
+                ))}
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Summary + Footnote */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-xl bg-accent-secondary/10 border border-accent-secondary/20 p-5 text-center">
-            <p className="text-sm text-accent-secondary font-semibold font-body">Landbridge</p>
-            <p className="mt-1 text-xs text-white/70 font-body">No cost, hands-off, quick and private cash closing</p>
-          </div>
-          <div className="rounded-xl bg-white/5 border border-white/10 p-5 text-center">
-            <p className="text-sm text-white/60 font-semibold font-body">Agency</p>
-            <p className="mt-1 text-xs text-white/50 font-body">Higher cost (7-10%) and contingencies</p>
-          </div>
-          <div className="rounded-xl bg-white/5 border border-white/10 p-5 text-center">
-            <p className="text-sm text-white/60 font-semibold font-body">FSBO</p>
-            <p className="mt-1 text-xs text-white/50 font-body">Lower cost (4-7%), hands-on, hidden fees*</p>
+          <div className="grid grid-cols-3 gap-3">
+            {summary.map((text) => (
+              <p key={text} className="border-t-2 border-white pt-3 font-semibold">
+                {text}
+              </p>
+            ))}
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-white/40 font-body">
-          * FSBO sellers may cover buyer&apos;s agent commissions, legal and transfer
-          fees, listing and promotion fees, staging, repairs and other incidental
-          costs.
+        <p className="mt-12 text-center font-body text-sm font-light text-white/60">
+          * FSBO sellers may cover buyer&apos;s agent commissions, legal and
+          transfer fees, listing and promotion fees, staging, repairs and other
+          incidental costs.
         </p>
       </Container>
     </SectionWrapper>
