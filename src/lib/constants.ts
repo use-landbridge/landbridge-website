@@ -4,7 +4,15 @@ export const NAV_ITEMS = [
   { label: "Compare", href: "#compare" },
   { label: "Savings", href: "#savings" },
   { label: "Solutions", href: "#solutions" },
-  { label: "Wholesalers", href: "#wholesalers" },
+  { label: "Wholesalers", href: "/wholesalers" },
+] as const;
+
+export const WHOLESALER_NAV_ITEMS = [
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Your fee", href: "#fee" },
+  { label: "Our promises", href: "#promises" },
+  { label: "Questions", href: "#faq" },
+  { label: "Homeowners", href: "/" },
 ] as const;
 
 export const SOCIAL_LINKS = [
@@ -29,6 +37,15 @@ export const PROPERTY_TYPES = [
   "Commercial",
   "Mobile home",
   "Other",
+] as const;
+
+export const INSPECTION_WINDOWS = [
+  "Less than 7 days",
+  "7–14 days",
+  "15–30 days",
+  "More than 30 days",
+  "Already ended",
+  "Not sure",
 ] as const;
 
 export const TIMEFRAMES = [

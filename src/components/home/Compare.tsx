@@ -18,19 +18,18 @@ const no = (text: string): Cell => ({ text, good: false });
 
 const columns = ["Landbridge", "Agency", "FSBO"];
 
-// "No" is left off Negotiations: the seller and buyer agree terms themselves.
-const rows: { no: boolean; label: string; cells: Cell[] }[] = [
-  { no: true, label: "agent fees", cells: [yes("No fees"), no("5-6%"), no("2-3%*")] },
-  { no: true, label: "closing costs", cells: [yes("No costs"), no("2-4%"), no("2-4%*")] },
-  { no: true, label: "repairs", cells: [yes("Sell as-is"), no("Often required"), no("Often required")] },
-  { no: false, label: "Negotiations", cells: [yes("You and the buyer agree terms"), yes("Agent mediates"), no("Seller negotiates")] },
-  { no: true, label: "open houses", cells: [yes("Not required"), no("Often required"), no("Often required")] },
-  { no: true, label: "paperwork", cells: [yes("Landbridge manages"), no("Agent and seller manage"), no("Seller manages")] },
-  { no: true, label: "marketing", cells: [yes("Off-market"), yes("Agent manages"), no("Seller manages")] },
-  { no: true, label: "signage", cells: [yes("Private sale"), no("Yard signs and listings"), no("Yard signs and listings")] },
-  { no: true, label: "hassle", cells: [yes("Hands-off"), no("Agent and seller manage"), no("Seller manages")] },
-  { no: true, label: "delays", cells: [yes("Typically 30-45 days"), no("Typically 60-90 days"), no("Often 90+ days")] },
-  { no: true, label: "banks", cells: [yes("Direct wire transfer"), no("Contingencies & appraisals"), no("Contingencies & appraisals")] },
+const rows: { label: string; cells: Cell[] }[] = [
+  { label: "agent fees", cells: [yes("No fees"), no("5-6%"), no("2-3%*")] },
+  { label: "closing costs", cells: [yes("No costs"), no("2-4%"), no("2-4%*")] },
+  { label: "repairs", cells: [yes("Sell as-is"), no("Often required"), no("Often required")] },
+  { label: "negotiations", cells: [yes("One clear offer"), yes("Agent mediates"), no("Seller negotiates")] },
+  { label: "open houses", cells: [yes("Not required"), no("Often required"), no("Often required")] },
+  { label: "paperwork", cells: [yes("Landbridge manages"), no("Agent and seller manage"), no("Seller manages")] },
+  { label: "marketing", cells: [yes("Off-market"), yes("Agent manages"), no("Seller manages")] },
+  { label: "signage", cells: [yes("Private sale"), no("Yard signs and listings"), no("Yard signs and listings")] },
+  { label: "hassle", cells: [yes("Hands-off"), no("Agent and seller manage"), no("Seller manages")] },
+  { label: "delays", cells: [yes("Typically 30-45 days"), no("Typically 60-90 days"), no("Often 90+ days")] },
+  { label: "banks", cells: [yes("Direct wire transfer"), no("Contingencies & appraisals"), no("Contingencies & appraisals")] },
 ];
 
 const summary = [
@@ -45,7 +44,7 @@ const head = (i: number) =>
 function RowLabel({ row }: { row: (typeof rows)[number] }) {
   return (
     <>
-      {row.no && <strong className="font-bold">No </strong>}
+      <strong className="font-bold">No </strong>
       {row.label}
     </>
   );

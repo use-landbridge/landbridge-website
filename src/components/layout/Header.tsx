@@ -2,14 +2,24 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
-import { NAV_ITEMS } from "@/lib/constants";
+import { NAV_ITEMS, WHOLESALER_NAV_ITEMS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const forWholesalers = pathname === "/wholesalers";
+  const navItems = forWholesalers ? WHOLESALER_NAV_ITEMS : NAV_ITEMS;
+  // Section links only exist on the home and wholesaler pages.
+  const link = (href: string) =>
+    href.startsWith("#") && pathname !== "/" && !forWholesalers
+      ? `/${href}`
+      : href;
+  const cta = forWholesalers ? "Submit a deal" : "Get an offer";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -43,10 +53,10 @@ export default function Header() {
         </a>
 
         <ul className="hidden items-center gap-7 xl:flex 2xl:gap-12 min-[2000px]:ml-[310px] min-[2000px]:mr-auto min-[2000px]:gap-20">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <li key={item.href}>
               <a
-                href={item.href}
+                href={link(item.href)}
                 className="font-body text-sm font-semibold uppercase tracking-[2px] text-white transition-colors hover:text-white/70"
               >
                 {item.label}
@@ -57,11 +67,11 @@ export default function Header() {
 
         <div className="hidden xl:block">
           <Button
-            href="#contact"
+            href={link("#contact")}
             variant="outline"
             className="!h-[60px] !px-6 !text-sm 2xl:!h-[66px]"
           >
-            Get an offer
+            {cta}
           </Button>
         </div>
 
@@ -78,10 +88,10 @@ export default function Header() {
       {mobileOpen && (
         <div className="border-t border-white/10 xl:hidden">
           <ul className="flex flex-col gap-1 px-6 py-4">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={link(item.href)}
                   onClick={() => setMobileOpen(false)}
                   className="block px-2 py-3 font-body text-sm font-semibold uppercase tracking-[2px] text-white hover:text-white/70"
                 >
@@ -91,10 +101,10 @@ export default function Header() {
             ))}
             <li className="pt-2">
               <Button
-                href="#contact"
+                href={link("#contact")}
                 className="w-full !h-14"
               >
-                Get an offer
+                {cta}
               </Button>
             </li>
           </ul>

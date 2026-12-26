@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { faCaretDown } from "@fortawesome/free-solid-svg-icons";
 import Icon from "@/components/ui/Icon";
-import { PROPERTY_TYPES, TIMEFRAMES } from "@/lib/constants";
+import { INSPECTION_WINDOWS, PROPERTY_TYPES, TIMEFRAMES } from "@/lib/constants";
 
 const field =
   "mt-2 block h-[52px] w-full rounded-[3px] bg-[#F9F9F9] px-5 font-body text-sm text-bg-primary placeholder:text-[#A3AEB9] focus:outline-2 focus:outline-accent-primary";
@@ -46,9 +46,34 @@ function Label({
   );
 }
 
+const audiences = {
+  homeowner: {
+    image: "/images/contact-couple.jpg",
+    timeframeLabel: "Timeframe",
+    timeframePrompt: "How quickly do you need cash?",
+    timeframes: TIMEFRAMES,
+    submit: "Submit your property",
+    thanks:
+      "We'll be in touch within 24-48 hours with your personalized offer.",
+  },
+  wholesaler: {
+    image: "/images/wholesaler-signing.jpg",
+    timeframeLabel: "Time left to inspect",
+    timeframePrompt: "When does your inspection period end?",
+    timeframes: INSPECTION_WINDOWS,
+    submit: "Submit your deal",
+    thanks: "We'll be in touch to go over your deal and your deadlines.",
+  },
+} as const;
+
 type Status = "idle" | "submitting" | "success" | "error";
 
-export default function CTA() {
+export default function CTA({
+  audience = "homeowner",
+}: {
+  audience?: keyof typeof audiences;
+}) {
+  const copy = audiences[audience];
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -57,6 +82,10 @@ export default function CTA() {
 
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
+    // Saved with the property type so the team can tell the two forms apart.
+    if (audience === "wholesaler") {
+      data.property_type = `Wholesale contract: ${data.property_type}`;
+    }
 
     try {
       const res = await fetch("/api/submit-property", {
@@ -80,7 +109,7 @@ export default function CTA() {
     >
       <div className="relative isolate min-h-80">
         <Image
-          src="/images/contact-couple.jpg"
+          src={copy.image}
           alt=""
           fill
           sizes="(min-width: 1024px) 48vw, 100vw"
@@ -97,8 +126,7 @@ export default function CTA() {
                 Thank you!
               </p>
               <p className="mt-2 font-body text-lg font-light text-text-muted">
-                We&apos;ll be in touch within 24-48 hours with your personalized
-                offer.
+                {copy.thanks}
               </p>
             </div>
           ) : (
@@ -132,12 +160,12 @@ export default function CTA() {
                   </Select>
                 </Label>
               </div>
-              <Label text="Timeframe">
+              <Label text={copy.timeframeLabel}>
                 <Select name="timeframe">
                   <option value="" disabled>
-                    How quickly do you need cash?
+                    {copy.timeframePrompt}
                   </option>
-                  {TIMEFRAMES.map((t) => (
+                  {copy.timeframes.map((t) => (
                     <option key={t} value={t}>
                       {t}
                     </option>
@@ -174,7 +202,7 @@ export default function CTA() {
                 disabled={status === "submitting"}
                 className="h-[74px] w-full cursor-pointer rounded-[5px] bg-bg-primary font-body text-lg font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {status === "submitting" ? "Submitting..." : "Submit your property"}
+                {status === "submitting" ? "Submitting..." : copy.submit}
               </button>
 
               <p className="pb-6 text-center font-body text-[10px] leading-[15px] text-[#757575]">
@@ -187,7 +215,11 @@ export default function CTA() {
 
               {status === "error" && (
                 <p role="alert" className="text-center font-body text-sm text-red-600">
-                  Something went wrong. Please try again.
+                  Something went wrong on our end. Please email{" "}
+                  <a href="mailto:partners@uselandbridge.com" className="underline">
+                    partners@uselandbridge.com
+                  </a>{" "}
+                  and we&apos;ll take it from there.
                 </p>
               )}
             </form>

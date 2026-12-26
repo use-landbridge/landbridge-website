@@ -23,9 +23,9 @@ export default function Home() {
         <Compare />
         <Savings />
         <Solutions />
-        <Wholesalers />
         <CTA />
         <FAQ />
+        <Wholesalers />
       </main>
       <Footer />
     </>

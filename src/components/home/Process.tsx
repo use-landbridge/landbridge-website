@@ -40,8 +40,8 @@ export default function Process() {
             </>
           }
         >
-          Our team handles the paperwork and scheduling — you deal with the
-          buyer directly on price and terms.
+          Our team handles the paperwork, scheduling and follow-up — you stay in
+          control and decide what works for you.
         </SectionHeading>
 
         <div className="mt-14 grid gap-[30px] lg:grid-cols-3">
