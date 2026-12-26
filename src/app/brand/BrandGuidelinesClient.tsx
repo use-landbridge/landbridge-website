@@ -214,7 +214,7 @@ const embraceWords = [
 
 const avoidWords = [
   "Desperate", "Distressed", "Rock-bottom", "Lowball", "Flip",
-  "Investor", "Wholesale", "Deal", "Motivated seller", "Urgently",
+  "Investor", "Motivated seller", "Urgently",
   "Guaranteed", "No-brainer", "Limited time", "Act now",
 ];
 
@@ -608,6 +608,13 @@ export default function BrandGuidelinesClient() {
                   </span>
                 ))}
               </div>
+              <p className="mt-4 text-xs text-text-body font-body leading-relaxed">
+                &lsquo;Deal-sourcing firm&rsquo; is the approved description of
+                Landbridge on every page, seller-facing and wholesaler-facing
+                alike. &lsquo;Wholesale&rsquo; is allowed in wholesaler-facing
+                copy and in /terms; still avoid it describing the seller side
+                elsewhere.
+              </p>
             </div>
           </div>
         </div>
@@ -740,12 +747,12 @@ export default function BrandGuidelinesClient() {
               {
                 title: "Reliability",
                 description:
-                  "When we say 30 days to close, we mean it. When we say no costs, we mean it. Our word is our bridge.",
+                  "When we say 30-45 days to close, we mean it. When we say no costs, we mean it. Our word is our bridge.",
               },
               {
                 title: "Advocacy",
                 description:
-                  "We represent the seller's interests. We negotiate on their behalf. We're their concierge, not the buyer's agent.",
+                  "We get to know the seller's situation and find the buyer and terms that fit it. We're their concierge, not the buyer's agent.",
               },
               {
                 title: "Accessibility",

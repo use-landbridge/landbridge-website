@@ -7,6 +7,7 @@ import Stats from "@/components/home/Stats";
 import Compare from "@/components/home/Compare";
 import Savings from "@/components/home/Savings";
 import Solutions from "@/components/home/Solutions";
+import Wholesalers from "@/components/home/Wholesalers";
 import CTA from "@/components/home/CTA";
 import FAQ from "@/components/home/FAQ";
 
@@ -22,6 +23,7 @@ export default function Home() {
         <Compare />
         <Savings />
         <Solutions />
+        <Wholesalers />
         <CTA />
         <FAQ />
       </main>

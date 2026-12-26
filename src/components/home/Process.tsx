@@ -51,9 +51,8 @@ export default function Process() {
             We specialize in <em className="italic">simplicity.</em>
           </h2>
           <p className="mt-4 text-white/70 font-body leading-relaxed">
-            Our team manages the entire process, from negotiations to
-            administration — you remain in control while delegating the heavy
-            lifting to us.
+            Our team handles the paperwork and scheduling — you deal with the
+            buyer directly on price and terms.
           </p>
         </div>
 

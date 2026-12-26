@@ -24,7 +24,7 @@ const faqs = [
   {
     question: "Will I have to pay anything out of pocket?",
     answer:
-      "No, there are no out-of-pocket expenses incurred by the seller. We are not an agency, therefore you will not pay any realtor commissions or service fees, and our buyers cover closing costs.",
+      "No, there are no out-of-pocket expenses incurred by the seller. You don't pay us anything; our buyers cover closing costs.",
   },
   {
     question: "What happens if I have delinquent taxes or penalties?",

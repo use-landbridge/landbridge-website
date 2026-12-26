@@ -24,13 +24,12 @@ const savings = [
   {
     icon: Scale,
     title: "Legal fees",
-    description: "Our standardized agreements make attorneys unnecessary",
+    description: "You're welcome to have an attorney review any agreement",
     amount: "$1,500",
   },
   {
     icon: BadgeDollarSign,
     title: "Service fees",
-    description: "Our service fees are included in the cost of the property",
     amount: "$9,000",
   },
   {
@@ -103,9 +102,11 @@ export default function Savings() {
               <h3 className="mt-4 font-heading text-lg font-bold text-text-heading">
                 {card.title}
               </h3>
-              <p className="mt-1.5 text-sm text-text-body font-body leading-relaxed">
-                {card.description}
-              </p>
+              {card.description && (
+                <p className="mt-1.5 text-sm text-text-body font-body leading-relaxed">
+                  {card.description}
+                </p>
+              )}
             </motion.div>
           ))}
         </motion.div>

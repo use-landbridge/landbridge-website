@@ -4,6 +4,7 @@ export const NAV_ITEMS = [
   { label: "Compare", href: "#compare" },
   { label: "Savings", href: "#savings" },
   { label: "Solutions", href: "#solutions" },
+  { label: "Wholesalers", href: "#wholesalers" },
 ] as const;
 
 export const SOCIAL_LINKS = [

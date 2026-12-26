@@ -30,7 +30,7 @@ export default function Header() {
         </a>
 
         {/* Desktop Nav */}
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <a
@@ -44,7 +44,7 @@ export default function Header() {
         </ul>
 
         {/* Desktop CTA */}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button href="#contact" variant="primary">
             Get an offer
           </Button>
@@ -53,7 +53,7 @@ export default function Header() {
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-white md:hidden"
+          className="text-white lg:hidden"
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -62,7 +62,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-bg-primary/95 backdrop-blur-md md:hidden">
+        <div className="border-t border-white/10 bg-bg-primary/95 backdrop-blur-md lg:hidden">
           <ul className="flex flex-col gap-1 px-6 py-4">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>

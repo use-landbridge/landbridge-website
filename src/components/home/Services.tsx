@@ -1,51 +1,44 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  Headset,
-  DollarSign,
-  ShieldCheck,
-  MessageCircle,
-  Users,
-  Lightbulb,
-} from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import SectionLabel from "@/components/ui/SectionLabel";
 
 const services = [
   {
-    icon: Headset,
+    image: "/images/service-dedicated-concierge.jpg",
     title: "Dedicated Concierge",
     description:
       "Our team manages all the paperwork, communications and logistics so you can just sit back and relax",
   },
   {
-    icon: DollarSign,
+    image: "/images/service-costs-covered.jpg",
     title: "Costs Covered",
     description:
       "No agent commissions, closing costs or hidden fees — bonus, our buyers typically clear any back taxes or fines",
   },
   {
-    icon: ShieldCheck,
-    title: "Seller Advocate",
+    image: "/images/service-on-your-side.jpg",
+    title: "On Your Side",
     description:
-      "We get to know you and your situation so we're able to represent your interests and exceed your expectations",
+      "We get to know you and your situation so we can find the buyer and terms that fit it",
   },
   {
-    icon: MessageCircle,
+    image: "/images/service-clear-communication.jpg",
     title: "Clear Communication",
     description:
-      "Expert advice, honest explanations and ample time to consider your options without any pressure",
+      "Plain answers, honest explanations and ample time to consider your options without any pressure",
   },
   {
-    icon: Users,
+    image: "/images/service-qualified-buyers.jpg",
     title: "Qualified Buyers",
     description:
-      "By leveraging our relationships with investors in local markets we are able to negotiate competitive cash offers",
+      "By leveraging our relationships with investors in local markets we bring your property to investors who make cash offers",
   },
   {
-    icon: Lightbulb,
+    image: "/images/service-creative-financing.jpg",
     title: "Creative Financing",
     description:
       "Our innovative financing strategies allow us to find a solution that keeps more money in your pocket",
@@ -89,15 +82,21 @@ export default function Services() {
             <motion.div
               key={service.title}
               variants={item}
-              className="group rounded-2xl border border-border-subtle p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group rounded-2xl border border-border-subtle p-4 pb-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-secondary/10">
-                <service.icon size={24} className="text-accent-secondary" />
+              <div className="relative mb-6 aspect-[3/2] overflow-hidden rounded-xl">
+                <Image
+                  src={service.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
               </div>
-              <h3 className="font-heading text-xl font-bold text-text-heading">
+              <h3 className="px-4 font-heading text-xl font-bold text-text-heading">
                 {service.title}
               </h3>
-              <p className="mt-2 text-sm text-text-body font-body leading-relaxed">
+              <p className="mt-2 px-4 text-sm text-text-body font-body leading-relaxed">
                 {service.description}
               </p>
             </motion.div>

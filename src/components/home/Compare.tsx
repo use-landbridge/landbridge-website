@@ -21,13 +21,13 @@ const rows: Row[] = [
   { category: "Agent fees", landbridge: "No fees", agency: "5-6%", fsbo: "2-3%*", lbType: "green", agType: "red", fsType: "red" },
   { category: "Closing costs", landbridge: "No costs", agency: "2-4%", fsbo: "2-4%*", lbType: "green", agType: "red", fsType: "red" },
   { category: "Repairs", landbridge: "Sell as-is", agency: "Often required", fsbo: "Often required", lbType: "green", agType: "red", fsType: "red" },
-  { category: "Negotiations", landbridge: "Landbridge manages", agency: "Agent mediates", fsbo: "Seller negotiates", lbType: "green", agType: "neutral", fsType: "red" },
+  { category: "Negotiations", landbridge: "You and the buyer agree terms", agency: "Agent mediates", fsbo: "Seller negotiates", lbType: "green", agType: "neutral", fsType: "red" },
   { category: "Open houses", landbridge: "Not required", agency: "Often required", fsbo: "Often required", lbType: "green", agType: "red", fsType: "red" },
   { category: "Paperwork", landbridge: "Landbridge manages", agency: "Agent and seller manage", fsbo: "Seller manages", lbType: "green", agType: "neutral", fsType: "red" },
   { category: "Marketing", landbridge: "Off-market", agency: "Agent manages", fsbo: "Seller manages", lbType: "green", agType: "neutral", fsType: "red" },
   { category: "Signage", landbridge: "Private sale", agency: "Yard signs and listings", fsbo: "Yard signs and listings", lbType: "green", agType: "neutral", fsType: "neutral" },
   { category: "Hassle", landbridge: "Hands-off", agency: "Agent and seller manage", fsbo: "Seller manages", lbType: "green", agType: "neutral", fsType: "red" },
-  { category: "Delays", landbridge: "Close within 30 days", agency: "Typically 60-90 days", fsbo: "Often 90+ days", lbType: "green", agType: "red", fsType: "red" },
+  { category: "Delays", landbridge: "Typically 30-45 days", agency: "Typically 60-90 days", fsbo: "Often 90+ days", lbType: "green", agType: "red", fsType: "red" },
   { category: "Banks", landbridge: "Direct wire transfer", agency: "Contingencies & appraisals", fsbo: "Contingencies & appraisals", lbType: "green", agType: "red", fsType: "red" },
 ];
 

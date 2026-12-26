@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import Container from "@/components/ui/Container";
@@ -36,13 +37,21 @@ export default function CTA() {
   return (
     <SectionWrapper id="contact" bg="dark" className="!py-16 sm:!py-24">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
           {/* Left — CTA Text */}
-          <div>
+          <div className="relative isolate flex min-h-96 flex-col justify-end overflow-hidden rounded-2xl p-8 sm:p-10">
+            <Image
+              src="/images/contact-couple.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="-z-20 object-cover"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bg-primary via-bg-primary/60 to-bg-primary/10" />
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
               Ready to unlock the value of your property?
             </h2>
-            <p className="mt-4 text-white/60 font-body leading-relaxed max-w-lg">
+            <p className="mt-4 text-white/80 font-body leading-relaxed max-w-lg">
               Get your personalized cash offer and take the first step on your
               path to financial freedom.
             </p>

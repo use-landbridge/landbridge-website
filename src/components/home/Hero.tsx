@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import Container from "@/components/ui/Container";
@@ -8,14 +9,22 @@ import Button from "@/components/ui/Button";
 const benefits = [
   ["Free property estimate", "No obligation offer", "Quick cash closing"],
   ["No commissions or fees", "No closing costs", "Personal concierge"],
-  ["Seller advocate", "No hassle or pressure", "Motivated buyers"],
+  ["On your side", "No hassle or pressure", "Motivated buyers"],
 ];
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen bg-bg-primary overflow-hidden flex items-center">
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-bg-primary via-bg-primary/95 to-bg-secondary" />
+      <Image
+        src="/images/hero-moving-day.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[70%_center]"
+      />
+      {/* Overlay keeps the text readable over the photo */}
+      <div className="absolute inset-0 bg-bg-primary/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-bg-primary/95 lg:via-bg-primary/80 lg:to-bg-primary/10" />
 
       <Container className="relative z-10 pt-32 pb-20">
         <motion.div
@@ -42,7 +51,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-x-12 gap-y-4"
+          className="mt-12 grid max-w-2xl grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4"
         >
           {benefits.map((col, i) => (
             <ul key={i} className="space-y-3">
