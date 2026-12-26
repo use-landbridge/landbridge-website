@@ -14,7 +14,7 @@ const Dollars = ({ children }: { children: React.ReactNode }) => (
 
 const savings: {
   title: string;
-  description?: string;
+  description: string;
   amount: React.ReactNode;
 }[] = [
   {
@@ -33,6 +33,7 @@ const savings: {
   },
   {
     title: "Service fees",
+    description: "Homeowners never pay us a fee, before or at closing",
     amount: <Dollars>9000</Dollars>,
   },
   {
@@ -85,11 +86,9 @@ export default function Savings() {
               <h3 className="mt-3 font-body text-[30px] font-medium leading-8 tracking-[-0.7px]">
                 {card.title}
               </h3>
-              {card.description && (
-                <p className="mt-3 font-body text-lg font-light leading-[27px] text-white/60">
-                  {card.description}
-                </p>
-              )}
+              <p className="mt-3 font-body text-lg font-light leading-[27px] text-white/60">
+                {card.description}
+              </p>
               <p className="mt-5 border-t border-white/60 pt-4 font-body text-lg">
                 <strong className="font-semibold">Average savings:</strong>{" "}
                 {card.amount}
