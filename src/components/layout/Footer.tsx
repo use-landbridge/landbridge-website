@@ -24,7 +24,7 @@ export default function Footer() {
           </a>{" "}
           &bull;{" "}
           <a href="/terms" className="hover:text-white">
-            Terms and Conditions
+            Terms of Use
           </a>
         </p>
       </Container>

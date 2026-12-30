@@ -186,7 +186,7 @@ export default function CTA({
                   <span>
                     I agree to the{" "}
                     <a href="/terms" className="text-accent-primary underline">
-                      Terms &amp; Conditions
+                      Terms of Use
                     </a>{" "}
                     and{" "}
                     <a href="/privacy" className="text-accent-primary underline">
