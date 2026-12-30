@@ -1,11 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 
 export default function Footer() {
   return (
     <footer className="-mt-px bg-bg-primary pb-16 pt-20">
       <Container>
-        <a href="/" aria-label="Landbridge home" className="inline-block">
+        <Link href="/" aria-label="Landbridge home" className="inline-block">
           <Image
             src="/images/landbridge-logo-white.png"
             alt="Landbridge"
@@ -13,9 +14,9 @@ export default function Footer() {
             height={23}
             loading="eager"
           />
-        </a>
+        </Link>
         <p className="mt-14 text-center font-body text-base font-light text-white/70">
-          &copy; {new Date().getFullYear()} Landbridge - All Rights Reserved
+          &copy; {Math.max(2027, new Date().getFullYear())} Landbridge - All Rights Reserved
         </p>
         <p className="mt-4 text-center font-body text-sm font-light text-white/60">
           <a href="/privacy" className="hover:text-white">

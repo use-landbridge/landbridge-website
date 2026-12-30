@@ -1,5 +1,4 @@
 import { faCreativeCommonsNc } from "@fortawesome/free-brands-svg-icons";
-import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -105,11 +104,6 @@ export default function Savings() {
           Savings are calculated based on the average costs of selling a
           $150,000 property
         </p>
-        <div className="mt-12 text-center lg:mt-[68px]">
-          <Button href="#contact" variant="light" className="!h-20">
-            Estimate your savings
-          </Button>
-        </div>
       </Container>
     </SectionWrapper>
   );
