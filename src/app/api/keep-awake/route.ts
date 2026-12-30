@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { checkAlertKey } from "@/lib/submissionAlert";
 
 export const dynamic = "force-dynamic";
 
@@ -8,11 +9,19 @@ export const dynamic = "force-dynamic";
 const READ_REFUSED = "42501";
 
 // Runs daily (vercel.json). Supabase pauses a free database that goes unused, which broke the form in December 2026.
-// Returns only whether the database answered, never any data.
+// Also checks that the alert emails have a key the email service accepts. Sends nothing.
+// Returns only status words, never any data or the key.
 export async function GET() {
-  if (!supabase) return NextResponse.json({ ok: false }, { status: 503 });
+  const [database, alerts] = await Promise.all([checkDatabase(), checkAlertKey()]);
+  if (alerts !== "working") console.error("keep-awake: alert email key is", alerts);
+  const ok = database && alerts === "working";
+  return NextResponse.json({ ok, database, alerts }, { status: ok ? 200 : 503 });
+}
+
+async function checkDatabase() {
+  if (!supabase) return false;
   const { error } = await supabase.from("property_submissions").select("id").limit(1);
-  const ok = !error || error.code === READ_REFUSED;
-  if (!ok) console.error("keep-awake: database did not answer", error?.code);
-  return NextResponse.json({ ok }, { status: ok ? 200 : 503 });
+  const awake = !error || error.code === READ_REFUSED;
+  if (!awake) console.error("keep-awake: database did not answer", error?.code);
+  return awake;
 }

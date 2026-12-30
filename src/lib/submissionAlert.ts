@@ -49,9 +49,38 @@ export function buildAlert(s: Submission, saved: boolean) {
   };
 }
 
+// A pasted key can carry a stray space or line break, which the email service refuses.
+const readKey = () => process.env.RESEND_API_KEY?.trim() || undefined;
+
+const errorName = async (res: Response) => {
+  const body = (await res.json().catch(() => null)) as { name?: unknown } | null;
+  return typeof body?.name === "string" ? body.name.slice(0, 60) : "unknown";
+};
+
+export type KeyStatus = "working" | "missing" | "refused" | "unreachable";
+
+/** Asks the email service whether it knows our key. Sends no email and never returns the key. */
+export async function checkAlertKey(): Promise<KeyStatus> {
+  const key = readKey();
+  if (!key) return "missing";
+  try {
+    const res = await fetch("https://api.resend.com/domains", {
+      headers: { Authorization: `Bearer ${key}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) return "working";
+    // A sending-only key may not list domains. Being told so means the key itself is valid.
+    if ((await errorName(res)) === "restricted_api_key") return "working";
+    return res.status >= 500 || res.status === 429 ? "unreachable" : "refused";
+  } catch {
+    return "unreachable";
+  }
+}
+
 /** Sends the alert. Returns whether it was accepted; never throws. */
 export async function sendAlert(s: Submission, saved: boolean): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
+  const key = readKey();
   if (!key) {
     console.error("submission alert: RESEND_API_KEY is not set");
     return false;
@@ -63,7 +92,7 @@ export async function sendAlert(s: Submission, saved: boolean): Promise<boolean>
       body: JSON.stringify(buildAlert(s, saved)),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) console.error("submission alert: email refused", res.status);
+    if (!res.ok) console.error("submission alert: email refused", res.status, await errorName(res));
     return res.ok;
   } catch {
     console.error("submission alert: email service unreachable");
