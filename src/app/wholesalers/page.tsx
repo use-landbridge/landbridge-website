@@ -85,15 +85,15 @@ const promises: { icon: IconDefinition; title: string; description: string }[] =
   },
   {
     icon: faLock,
-    title: "Your address stays private",
+    title: "We know who sees it",
     description:
-      "Buyers see the area, photos and numbers first. They get the full address only after they sign an access agreement.",
+      "We share your address only with people we can identify, tell them it's confidential and keep a record of who received it.",
   },
   {
     icon: faBullhorn,
     title: "Your buyers stay yours",
     description:
-      "Keep marketing the deal. If a buyer you already had takes it, and you can show it, you owe us nothing.",
+      "Keep marketing the deal. Give us a buyer's name before we send them the deal, and you owe us nothing if they buy it.",
   },
   {
     icon: faClock,
@@ -140,6 +140,11 @@ const faqs = [
     question: "What kinds of deals do you take?",
     answer:
       "Mostly single-family homes. Not sure yours fits? Send it and we'll tell you. Some states limit how a contract can be sold or require a notice to the seller, so we go over that with you before buyers see your deal.",
+  },
+  {
+    question: "Can you work with me if I have a real estate license?",
+    answer:
+      "It depends on the state. Some states limit who a licensee can share a fee with, so we'll ask about your license before you start.",
   },
   {
     question: "Are you a broker?",
