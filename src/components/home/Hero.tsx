@@ -28,7 +28,7 @@ export default function Hero() {
           <em className="font-black italic lg:block">possibility.</em>
         </h1>
 
-        <p className="mt-5 max-w-[1440px] font-body text-lg font-light leading-snug text-white lg:text-[26px] lg:leading-[39px]">
+        <p className="mt-5 max-w-[980px] lg:max-w-[min(980px,54vw)] font-body text-lg font-light leading-snug text-white lg:text-[26px] lg:leading-[39px]">
           Landbridge unlocks the value of your property by matching you with
           qualified buyers and managing the process every step of the way —
           giving you the freedom to move on without the hassle, stress or cost

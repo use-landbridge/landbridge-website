@@ -20,6 +20,7 @@ import Header from "@/components/layout/Header";
 import AccordionItem from "@/components/ui/AccordionItem";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import FeeSplit from "@/components/ui/FeeSplit";
 import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
 import SectionWrapper from "@/components/ui/SectionWrapper";
@@ -105,7 +106,7 @@ const promises: { icon: IconDefinition; title: string; description: string }[] =
     icon: faMoneyBillTransfer,
     title: "Creative terms welcome",
     description:
-      "Seller finance or subject-to? Some of our buyers look for exactly that, so tell us the terms you agreed.",
+      "Seller finance or subject-to? Many of our buyers look for exactly that, so tell us the terms you agreed.",
   },
   {
     icon: faHandshakeAngle,
@@ -139,7 +140,7 @@ const faqs = [
   {
     question: "What kinds of deals do you take?",
     answer:
-      "Mostly single-family homes. Not sure yours fits? Send it and we'll tell you. Some states limit how a contract can be sold or require a notice to the seller, so we go over that with you before buyers see your deal.",
+      "We primarily work with single-family homes and small multifamily properties (up to four units). We also have buyers for most other property types, if the deal is structured properly. Send us yours and we'll tell you if we have a buyer for it.",
   },
   {
     question: "Can you work with me if I have a real estate license?",
@@ -200,7 +201,7 @@ export default function WholesalersPage() {
                 Submit a deal
               </Button>
               <Button href="#fee" variant="outline">
-                See what you keep
+                See pricing
               </Button>
             </div>
           </div>
@@ -248,15 +249,16 @@ export default function WholesalersPage() {
             <SectionHeading
               icon={faReceipt}
               label="Your fee"
-              bodyClass="max-w-[880px] text-text-body"
+              bodyClass="max-w-[880px] text-balance text-text-body"
               title={
                 <>
-                  You keep the <em>bigger share.</em>
+                  We share <em>your success.</em>
                 </>
               }
             >
-              We&apos;re paid by you, the wholesaler, out of the assignment fee at
-              closing: 70% to you, 30% to us.
+              In our experience, many dispo services take 40–50% of the assignment
+              fee. We take 30%, because we&apos;ve wholesaled deals ourselves and
+              know what it takes to lock one up.
             </SectionHeading>
 
             <div className="mx-auto mt-14 max-w-[880px] rounded-[10px] bg-white p-7 shadow-[0_0_20px_rgba(0,3,33,0.09)] sm:p-10">
@@ -264,16 +266,7 @@ export default function WholesalersPage() {
                 Example: a <strong className="font-semibold text-text-heading">$14,000</strong>{" "}
                 assignment fee
               </p>
-              <div className="mt-5 grid grid-cols-[7fr_3fr] gap-1.5 font-body">
-                <div className="rounded-l-[5px] bg-accent-secondary px-4 py-6 text-bg-primary sm:px-7">
-                  <p className="text-[28px] font-semibold leading-none sm:text-[44px]">$9,800</p>
-                  <p className="mt-2 text-base sm:text-lg">You keep 70%</p>
-                </div>
-                <div className="rounded-r-[5px] bg-bg-primary px-3 py-6 text-white sm:px-6">
-                  <p className="text-xl font-semibold leading-7 sm:text-[30px] sm:leading-[44px]">$4,200</p>
-                  <p className="mt-2 text-base sm:text-lg">Landbridge</p>
-                </div>
-              </div>
+              <FeeSplit />
               <dl className="mt-8 grid gap-5 border-t border-border-subtle pt-8 sm:grid-cols-3">
                 {costs.map((cost) => (
                   <div key={cost.label} className="flex flex-col-reverse justify-end">
