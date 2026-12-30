@@ -254,13 +254,13 @@ export default function WholesalersPage() {
               bodyClass="max-w-[880px] text-balance text-text-body"
               title={
                 <>
-                  We share <em>your success.</em>
+                  We earn <em>our share.</em>
                 </>
               }
             >
-              In our experience, many dispo services take 40–50% of the assignment
-              fee. We take 30%, because we&apos;ve wholesaled deals ourselves and
-              know what it takes to lock one up.
+              We match your deal with a wide range of buyers—from flippers and
+              landlords to creative-finance investors&#8288;—and work to find you the
+              best offer.
             </SectionHeading>
 
             <div className="mx-auto mt-14 max-w-[880px] rounded-[10px] bg-white p-7 shadow-[0_0_20px_rgba(0,3,33,0.09)] sm:p-10">
