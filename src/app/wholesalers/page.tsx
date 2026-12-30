@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PREVIEW_IMAGE } from "@/lib/preview-image";
 import Image from "next/image";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
     url: "https://www.uselandbridge.com/wholesalers",
     siteName: "Landbridge",
     type: "website",
+    images: [PREVIEW_IMAGE],
   },
 };
 

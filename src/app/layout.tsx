@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Outfit } from "next/font/google";
+import { PREVIEW_IMAGE } from "@/lib/preview-image";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -16,6 +17,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.uselandbridge.com"),
   title: "Landbridge — Turn Your Property Into Possibility",
   description:
     "Landbridge unlocks the value of your property by matching you with qualified buyers and managing the process every step of the way — no fees, no hassle.",
@@ -23,10 +25,12 @@ export const metadata: Metadata = {
     title: "Landbridge — Turn Your Property Into Possibility",
     description:
       "Sell your property on your terms. No commissions, no closing costs, no hassle. Get a competitive cash offer within 48 hours.",
-    url: "https://uselandbridge.com",
+    url: "https://www.uselandbridge.com",
     siteName: "Landbridge",
     type: "website",
+    images: [PREVIEW_IMAGE],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
